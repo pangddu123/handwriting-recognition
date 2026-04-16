@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>批量书写</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f5f5f5; color: #333; }
+        .header { background: #fff; padding: 20px 30px; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { font-size: 20px; font-weight: 600; }
+        .header a { color: #1890ff; text-decoration: none; }
+        .container { max-width: 960px; margin: 20px auto; padding: 0 20px; }
+        .panel { background: #fff; border-radius: 8px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .panel-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 13px; color: #666; margin-bottom: 4px; font-weight: 500; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 8px 10px; border: 1px solid #d9d9d9; border-radius: 4px; font-size: 14px; font-family: inherit; }
+        .form-group textarea { height: 80px; resize: vertical; }
+        .btn { padding: 10px 24px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; transition: opacity 0.2s; }
+        .btn:hover { opacity: 0.85; }
+        .btn-primary { background: #1890ff; color: #fff; }
+        .btn-success { background: #52c41a; color: #fff; }
+        .btn-danger { background: #ff4d4f; color: #fff; }
+        .btn-default { background: #fff; color: #333; border: 1px solid #d9d9d9; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+        .result { margin-top: 20px; display: none; }
+        .result.show { display: block; }
+        .result-item { padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
+        .result-label { font-size: 13px; color: #888; }
+        .result-value { font-size: 15px; font-weight: 500; }
+        .preview-box { background: #1e1e1e; color: #d4d4d4; padding: 16px; border-radius: 6px; font-family: monospace; font-size: 12px; max-height: 300px; overflow-y: auto; white-space: pre-wrap; word-break: break-all; margin-top: 12px; }
+        .warning { color: #fa8c16; font-size: 13px; }
+        .error { color: #ff4d4f; }
+        .success { color: #52c41a; }
+        .template-select { margin-bottom: 16px; }
+
+        .coverage-bar-wrap { background: #f0f0f0; border-radius: 4px; height: 24px; overflow: hidden; margin: 8px 0; position: relative; }
+        .coverage-bar { height: 100%; border-radius: 4px; transition: width 0.4s ease; }
+        .coverage-bar.high { background: #52c41a; }
+        .coverage-bar.mid { background: #fa8c16; }
+        .coverage-bar.low { background: #ff4d4f; }
+        .coverage-text { position: absolute; top: 0; left: 0; right: 0; text-align: center; line-height: 24px; font-size: 12px; font-weight: 600; color: #333; }
+        .missing-chars { margin-top: 8px; padding: 12px; background: #fff7e6; border: 1px solid #ffe58f; border-radius: 4px; font-size: 20px; letter-spacing: 4px; line-height: 1.8; word-break: break-all; }
+        .missing-chars-title { font-size: 13px; color: #fa8c16; margin-bottom: 4px; font-weight: 500; }
+
+        .tab-bar { display: flex; border-bottom: 2px solid #e8e8e8; margin-bottom: 20px; }
+        .tab-item { padding: 10px 24px; cursor: pointer; font-size: 15px; color: #666; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s; }
+        .tab-item:hover { color: #1890ff; }
+        .tab-item.active { color: #1890ff; border-bottom-color: #1890ff; font-weight: 600; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .batch-pages { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+        .batch-page-tab { padding: 8px 16px; border: 2px solid #d9d9d9; border-radius: 6px; cursor: pointer; font-size: 14px; background: #fff; transition: all 0.2s; position: relative; }
+        .batch-page-tab:hover { border-color: #1890ff; }
+        .batch-page-tab.active { border-color: #1890ff; background: #e6f7ff; font-weight: 600; }
+        .batch-page-tab .remove-page { position: absolute; top: -8px; right: -8px; width: 20px; height: 20px; background: #ff4d4f; color: #fff; border: none; border-radius: 50%; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }
+
+        .page-fields { background: #fafafa; border-radius: 6px; padding: 16px; }
+        .page-fields-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; color: #1890ff; }
+
+        .progress-section { margin-top: 16px; }
+        .progress-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 13px; }
+        .progress-status { width: 8px; height: 8px; border-radius: 50%; }
+        .progress-status.done { background: #52c41a; }
+        .progress-status.pending { background: #d9d9d9; }
+        .progress-status.error { background: #ff4d4f; }
+        .progress-status.current { background: #1890ff; }
+
+        .resume-section { margin-top: 16px; padding-top: 16px; border-top: 1px solid #f0f0f0; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>批量书写</h1>
+        <a href="/">返回首页</a>
+    </div>
+    <div class="container">
+
+        <div class="panel">
+            <div class="panel-title">字覆盖率检查</div>
+            <div class="form-group">
+                <label>粘贴教案全文（可包含多页内容）</label>
+                <textarea id="coverage-text" placeholder="将所有教案文本粘贴到这里，检查字体库覆盖率..." style="height:120px;"></textarea>
+            </div>
+            <div class="actions">
+                <button class="btn btn-primary" onclick="checkCoverage()">检查覆盖率</button>
+            </div>
+            <div id="coverage-result" style="display:none; margin-top:16px;">
+                <div class="coverage-bar-wrap">
+                    <div class="coverage-bar" id="coverage-bar" style="width:0%;"></div>
+                    <div class="coverage-text" id="coverage-text-label"></div>
+                </div>
+                <div id="coverage-info"></div>
+                <div id="missing-chars-section" style="display:none;">
+                    <div class="missing-chars-title">以下字符尚未采集，请先在"字体采集"中补采：</div>
+                    <div class="missing-chars" id="missing-chars-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">选择教案模板</div>
+            <div class="template-select">
+                <select id="template-name">
+                    <option value="">加载中...</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="tab-bar">
+                <div class="tab-item active" onclick="switchTab('single')">单页书写</div>
+                <div class="tab-item" onclick="switchTab('batch')">批量书写</div>
+            </div>
+
+            <div class="tab-content active" id="tab-single">
+                <div id="single-fields-container"></div>
+                <div class="actions">
+                    <button class="btn btn-default" onclick="previewSingleGcode()">预览</button>
+                    <button class="btn btn-primary" onclick="generateSingleGcode()">生成G-code</button>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-batch">
+                <div class="batch-pages" id="batch-page-tabs"></div>
+                <div class="actions" style="margin-top:0; margin-bottom:16px;">
+                    <button class="btn btn-default" onclick="addBatchPage()">添加页面</button>
+                </div>
+                <div class="page-fields" id="batch-page-fields" style="display:none;">
+                    <div class="page-fields-title" id="batch-page-title">第 1 页</div>
+                    <div id="batch-fields-container"></div>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-primary" onclick="batchGenerate()" id="btn-batch-generate">批量生成</button>
+                    <button class="btn btn-success" onclick="downloadBatchGcode()" id="btn-batch-download" style="display:none;">下载G-code文件</button>
+                </div>
+                <div class="progress-section" id="batch-progress" style="display:none;">
+                    <div class="panel-title" style="font-size:14px;">生成进度</div>
+                    <div id="progress-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel result" id="result-panel">
+            <div class="panel-title">生成结果</div>
+            <div id="result-info"></div>
+            <div id="gcode-preview"></div>
+            <div class="actions" id="download-action" style="display:none;">
+                <a id="download-link" class="btn btn-success" download>下载G-code文件</a>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">断点续写</div>
+            <div class="form-group">
+                <label>选择已生成的批量G-code文件</label>
+                <select id="resume-file">
+                    <option value="">请选择文件...</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>从第几页开始续写</label>
+                <input type="number" id="resume-page" value="1" min="1">
+            </div>
+            <div class="actions">
+                <button class="btn btn-primary" onclick="resumeGenerate()">生成续写G-code</button>
+            </div>
+            <div id="resume-result" style="display:none; margin-top:16px;"></div>
+        </div>
+    </div>
+    <script src="/static/batch_writer.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+{
+  "name": "default_lesson_plan",
+  "fields": [
+    {
+      "name": "日期",
+      "x": 20,
+      "y": 10,
+      "width": 60,
+      "height": 8,
+      "font_size": 5,
+      "line_height": 7,
+      "alignment": "left"
+    },
+    {
+      "name": "科目",
+      "x": 100,
+      "y": 10,
+      "width": 60,
+      "height": 8,
+      "font_size": 5,
+      "line_height": 7,
+      "alignment": "left"
+    },
+    {
+      "name": "年级",
+      "x": 20,
+      "y": 22,
+      "width": 60,
+      "height": 8,
+      "font_size": 5,
+      "line_height": 7,
+      "alignment": "left"
+    },
+    {
+      "name": "课题",
+      "x": 100,
+      "y": 22,
+      "width": 60,
+      "height": 8,
+      "font_size": 5,
+      "line_height": 7,
+      "alignment": "left"
+    },
+    {
+      "name": "教学目标",
+      "x": 20,
+      "y": 38,
+      "width": 160,
+      "height": 25,
+      "font_size": 4,
+      "line_height": 6,
+      "alignment": "left"
+    },
+    {
+      "name": "教学重点",
+      "x": 20,
+      "y": 68,
+      "width": 160,
+      "height": 15,
+      "font_size": 4,
+      "line_height": 6,
+      "alignment": "left"
+    },
+    {
+      "name": "教学难点",
+      "x": 20,
+      "y": 88,
+      "width": 160,
+      "height": 15,
+      "font_size": 4,
+      "line_height": 6,
+      "alignment": "left"
+    },
+    {
+      "name": "教学过程",
+      "x": 20,
+      "y": 108,
+      "width": 160,
+      "height": 60,
+      "font_size": 4,
+      "line_height": 6,
+      "alignment": "left"
+    },
+    {
+      "name": "板书设计",
+      "x": 20,
+      "y": 173,
+      "width": 160,
+      "height": 20,
+      "font_size": 4,
+      "line_height": 6,
+      "alignment": "left"
+    },
+    {
+      "name": "教学反思",
+      "x": 20,
+      "y": 198,
+      "width": 160,
+      "height": 20,
+      "font_size": 4,
+      "line_height": 6,
+      "alignment": "left"
+    }
+  ]
+}

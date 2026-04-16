@@ -1,0 +1,14 @@
+{
+  "name": "GRBL写字机",
+  "description": "基于GRBL固件的专用写字机，使用舵机控制笔",
+  "work_area_width_mm": 300,
+  "work_area_height_mm": 300,
+  "writing_speed_mm_per_min": 800,
+  "travel_speed_mm_per_min": 2500,
+  "z_pen_up_mm": 3.0,
+  "z_pen_down_mm": 0.0,
+  "z_pressure_range_mm": 0.3,
+  "pen_type": "servo",
+  "origin_x_mm": 0,
+  "origin_y_mm": 0
+}

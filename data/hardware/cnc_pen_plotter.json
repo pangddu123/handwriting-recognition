@@ -1,0 +1,14 @@
+{
+  "name": "CNC笔式绘图仪",
+  "description": "小型CNC笔式绘图仪，适合A4纸张书写",
+  "work_area_width_mm": 210,
+  "work_area_height_mm": 297,
+  "writing_speed_mm_per_min": 600,
+  "travel_speed_mm_per_min": 2000,
+  "z_pen_up_mm": 4.0,
+  "z_pen_down_mm": 0.0,
+  "z_pressure_range_mm": 0.8,
+  "pen_type": "ballpoint",
+  "origin_x_mm": 0,
+  "origin_y_mm": 0
+}

@@ -1,0 +1,17 @@
+- [x] requirements.txt已添加paddleocr、paddlepaddle-gpu、opencv-python-headless、Pillow依赖，可正常pip安装
+- [x] backend/config.py包含OCR相关配置项（GPU设备、模型语言、图像处理参数）
+- [x] image_processor.py实现完整的图像预处理流水线（灰度化、自适应二值化、去噪、归一化到100x100）
+- [x] ocr_service.py可成功调用PaddleOCR GPU模式进行文字检测和识别
+- [x] OCR API端点（上传、检测、结果获取）可正常响应
+- [x] Zhang-Suen骨架化算法能正确细化字符图像为单像素宽骨架
+- [x] 骨架连通域分析可正确提取各笔画中心线，交叉点正确分离
+- [x] 提取的笔画路径格式与手动采集数据兼容（归一化坐标{x,y}点序列）
+- [x] 笔画路径经过stroke_processor后处理后平滑连续
+- [x] data/stroke_order/目录包含GB13000常用汉字笔顺数据
+- [x] stroke_order_service.py可正确查询汉字的标准笔画数和笔画类型序列
+- [x] 笔画路径与笔顺匹配算法能根据几何特征正确对应笔画
+- [x] OCR批量导入Web界面可正常上传图片、显示处理进度
+- [x] 审核界面可预览OCR结果，支持确认、修改、删除操作
+- [x] 首页提供"手动逐字采集"和"OCR批量导入"两个入口
+- [x] 重复字符处理：OCR导入与手动采集冲突时提供覆盖/保留选项
+- [x] 端到端流程（上传文档→OCR识别→骨架提取→笔顺匹配→导入字体库→生成G-code）可完整运行

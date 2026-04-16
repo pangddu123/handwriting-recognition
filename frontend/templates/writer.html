@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教案书写</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f5f5f5; color: #333; }
+        .header { background: #fff; padding: 20px 30px; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { font-size: 20px; font-weight: 600; }
+        .header a { color: #1890ff; text-decoration: none; }
+        .container { max-width: 900px; margin: 20px auto; padding: 0 20px; }
+        .panel { background: #fff; border-radius: 8px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .panel-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 13px; color: #666; margin-bottom: 4px; font-weight: 500; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 8px 10px; border: 1px solid #d9d9d9; border-radius: 4px; font-size: 14px; font-family: inherit; }
+        .form-group textarea { height: 80px; resize: vertical; }
+        .btn { padding: 10px 24px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; transition: opacity 0.2s; }
+        .btn:hover { opacity: 0.85; }
+        .btn-primary { background: #1890ff; color: #fff; }
+        .btn-success { background: #52c41a; color: #fff; }
+        .btn-default { background: #fff; color: #333; border: 1px solid #d9d9d9; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .actions { display: flex; gap: 12px; margin-top: 20px; }
+        .result { margin-top: 20px; display: none; }
+        .result.show { display: block; }
+        .result-item { padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
+        .result-label { font-size: 13px; color: #888; }
+        .result-value { font-size: 15px; font-weight: 500; }
+        .preview-box { background: #1e1e1e; color: #d4d4d4; padding: 16px; border-radius: 6px; font-family: monospace; font-size: 12px; max-height: 300px; overflow-y: auto; white-space: pre-wrap; word-break: break-all; margin-top: 12px; }
+        .warning { color: #fa8c16; font-size: 13px; }
+        .error { color: #ff4d4f; }
+        .success { color: #52c41a; }
+        .template-select { margin-bottom: 16px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>教案书写</h1>
+        <a href="/">返回首页</a>
+    </div>
+    <div class="container">
+        <div class="panel">
+            <div class="panel-title">选择教案模板</div>
+            <div class="template-select">
+                <select id="template-name">
+                    <option value="">加载中...</option>
+                </select>
+            </div>
+            <div id="fields-container"></div>
+            <div class="actions">
+                <button class="btn btn-default" onclick="previewGcode()">预览</button>
+                <button class="btn btn-primary" onclick="generateGcode()">生成G-code</button>
+                <button class="btn btn-default" onclick="generateCalibration()">Z轴校准</button>
+            </div>
+        </div>
+        <div class="panel result" id="result-panel">
+            <div class="panel-title">生成结果</div>
+            <div id="result-info"></div>
+            <div id="gcode-preview"></div>
+            <div class="actions" id="download-action" style="display:none;">
+                <a id="download-link" class="btn btn-success" download>下载G-code文件</a>
+            </div>
+        </div>
+    </div>
+    <script src="/static/writer.js"></script>
+</body>
+</html>

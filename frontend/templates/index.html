@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教案自动写字机器人</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f0f2f5;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+header {
+  text-align: center;
+  padding: 64px 0 48px;
+}
+
+header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+}
+
+header p {
+  font-size: 16px;
+  color: #666;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.cards {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  padding-bottom: 64px;
+}
+
+.card {
+  flex: 1;
+  max-width: 220px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px 28px 36px;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f0fe;
+  border-radius: 50%;
+}
+
+.card-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.card h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #1a1a1a;
+}
+
+.card p {
+  font-size: 14px;
+  color: #888;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 32px 24px;
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: auto;
+}
+
+@media (max-width: 720px) {
+  header {
+    padding: 48px 0 36px;
+  }
+
+  header h1 {
+    font-size: 26px;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    max-width: 400px;
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>教案自动写字机器人</h1>
+    <p>自动采集手写字体，生成个性化教案文档，驱动写字机完成纸面书写</p>
+  </header>
+
+  <section class="cards">
+    <a class="card" href="/collect">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+        </svg>
+      </div>
+      <h2>字体采集</h2>
+      <p>采集手写字体样本，建立个人手写字体库</p>
+    </a>
+
+    <a class="card" href="/ocr_collect">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </div>
+      <h2>OCR批量导入</h2>
+      <p>上传手写文档扫描件，自动识别提取字体</p>
+    </a>
+
+    <a class="card" href="/template">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <line x1="10" y1="9" x2="8" y2="9"/>
+        </svg>
+      </div>
+      <h2>教案模板</h2>
+      <p>编辑教案模板，定义书写区域和排版</p>
+    </a>
+
+    <a class="card" href="/hardware">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+        </svg>
+      </div>
+      <h2>硬件配置</h2>
+      <p>配置写字机硬件参数和预设方案</p>
+    </a>
+
+    <a class="card" href="/writer">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+      </div>
+      <h2>教案书写</h2>
+      <p>单页书写，生成G-code并下载</p>
+    </a>
+
+    <a class="card" href="/batch_writer">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/>
+          <polyline points="13 2 13 9 20 9"/>
+        </svg>
+      </div>
+      <h2>批量书写</h2>
+      <p>多页批量生成，覆盖率检查，断点续写</p>
+    </a>
+  </section>
+</div>
+
+<footer>
+  <div class="container">
+    教案自动写字机器人 &mdash; 手写字体识别与自动书写系统<br>
+    &copy; 2025 All Rights Reserved.
+  </div>
+</footer>
+
+</body>
+</html>

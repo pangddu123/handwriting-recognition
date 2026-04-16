@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.DS_Store
+*.log
+output/*.gcode
+output/*.png
+output/*.jpg
+data/fonts/*.ttf
+data/fonts/*.otf
+data/fonts/*.woff*

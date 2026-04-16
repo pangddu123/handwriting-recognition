@@ -1,0 +1,7 @@
+Flask
+numpy
+scipy
+paddleocr
+paddlepaddle-gpu
+opencv-python-headless
+Pillow
